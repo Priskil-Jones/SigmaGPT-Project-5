@@ -1,0 +1,151 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+.big-container {
+    width: 100vw;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #2a2a2a 0%, #171717 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    padding: 20px;
+}
+
+.signup-form {
+    background-color: #212121;
+    padding: 36px 40px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 410px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    color: #ececec;
+}
+
+/* SigmaGPT Brand Header */
+.brand-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    font-size: 36px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    cursor: default;
+    transition: text-shadow 0.3s ease;
+}
+
+.brand-header i {
+    font-size: 44px;
+    color: #ffffff;
+}
+
+.brand-header:hover {
+    transform: scale(1.03);
+    text-shadow: 0 0 12px rgba(255, 255, 224, 0.85),
+                 0 0 24px rgba(255, 255, 150, 0.55);
+}
+
+.signup-form h1 {
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 6px;
+    color: #ffffff;
+}
+
+.signup-form .auth-subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: #9ca3af;
+    margin-bottom: 24px;
+}
+
+.signup-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.signup-form form div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.signup-form label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #d1d5db;
+}
+
+.signup-form input {
+    width: 100%;
+    font-size: 15px;
+    padding: 12px 14px;
+    background-color: #2f2f2f;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.signup-form input:focus {
+    border-color: rgba(255, 255, 224, 0.75);
+    box-shadow: 0 0 10px rgba(255, 255, 224, 0.2);
+}
+
+.signup-form input::placeholder {
+    font-size: 13px;
+    font-style: italic;
+    color: #8e8ea0;
+}
+
+.signup-form button {
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    background-color: #ffffff;
+    color: #171717;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 12px;
+    cursor: pointer;
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.signup-form button:hover {
+    background-color: lightyellow;
+    box-shadow: 0 0 14px rgba(255, 255, 224, 0.45);
+}
+
+.signup-form .span-class {
+    text-align: center;
+    font-size: 14px;
+    color: #9ca3af;
+    margin-top: 8px;
+}
+
+.signup-form .span-class a {
+    color: lightyellow;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.signup-form .span-class a:hover {
+    text-decoration: underline;
+    text-shadow: 0 0 8px rgba(255, 255, 224, 0.7);
+}
