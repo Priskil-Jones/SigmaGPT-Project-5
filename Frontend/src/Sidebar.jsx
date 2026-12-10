@@ -9,7 +9,7 @@ function Sidebar() {
 
     const getAllThreads = async()=> {
         try {
-            const response = await fetch("http://localhost:8080/api/thread", {
+            const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:8080"}/api/thread`, {
                 headers: {
                     "Authorization": localStorage.getItem("token")
                 }
@@ -40,7 +40,7 @@ function Sidebar() {
         setCurrThreadId(newThreadId);
 
         try {
-            const response = await fetch(`http://localhost:8080/api/thread/${newThreadId}`, {
+            const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:8080"}/api/thread/${newThreadId}`, {
                 headers: {
                     "Authorization": localStorage.getItem("token")
                 }
@@ -57,7 +57,7 @@ function Sidebar() {
 
     const deleteThread = async (deleteThreadID)=> {
         try {
-            const response = await fetch(`http://localhost:8080/api/thread/${deleteThreadID}`, {
+            const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:8080"}/api/thread/${deleteThreadID}`, {
                 method: "DELETE",
                 headers: {
                     "Authorization": localStorage.getItem("token")
