@@ -2,6 +2,7 @@ import "./Sidebar.css";
 import { MyContext } from "./MyContext.jsx";
 import { useContext, useEffect } from "react";
 import {v1 as uuidv1} from "uuid";
+import blacklogo from "./assets/blacklogo.png";
 
 function Sidebar() {
 
@@ -90,7 +91,7 @@ function Sidebar() {
 
                 {/* New Chat Button */}
                 <button onClick={createNewChat}>
-                    <img src="src/assets/blacklogo.png" alt="gpt logo" className="logo"></img>
+                    <img src={blacklogo} alt="gpt logo" className="logo"></img>
                     <span><i className="fa-solid fa-pen-to-square"></i></span>
                 </button>
 
