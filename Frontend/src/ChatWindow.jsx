@@ -11,7 +11,7 @@ import { v1 as uuidv1 } from "uuid";
 
 function ChatWindow() {
 
-    const {prompt, setPrompt, reply, setReply, currThreadId, setCurrThreadId, prevChats, setPrevChats, setNewChat, setAllThreads} = useContext(MyContext);
+    const {prompt, setPrompt, reply, setReply, currThreadId, setCurrThreadId, prevChats, setPrevChats, setNewChat, setAllThreads, setIsSidebarOpen} = useContext(MyContext);
     const [loading, setLoading] = useState(false);
     const [isOpen, setIsOpen] = useState(false);
     const [loggedInUser, setLoggedInUser] = useState("");
@@ -87,11 +87,16 @@ function ChatWindow() {
         <div className="chatWindow">
 
             <div className="navbar">
-                <span>SigmaGPT <i className="fa-solid fa-chevron-down"></i></span>
+                <span style={{ display: "flex", alignItems: "center" }}>
+                    <button className="mobile-menu-btn" onClick={() => setIsSidebarOpen((prev) => !prev)} aria-label="Toggle Menu">
+                        <i className="fa-solid fa-bars"></i>
+                    </button>
+                    SigmaGPT &nbsp; <i className="fa-solid fa-chevron-down"></i>
+                </span>
                 <div className="user-name">Welcome, {loggedInUser}</div>
                     <div className="userIconDiv" onClick={handleProfileClick}>
-                        <span className="userIcon"> <i className="fa-solid fa-user"></i> </span>
-                    </div>
+                    <span className="userIcon"> <i className="fa-solid fa-user"></i> </span>
+                </div>
             </div>
 
             {

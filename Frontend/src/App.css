@@ -1,4 +1,4 @@
-* {
+/* * {
     color: #ececec;
     font-family: Roboto, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
@@ -13,4 +13,25 @@ body {
     display: flex;
     height: 100vh !important;
     overflow: hidden;
+} */
+
+* {
+    color: #ececec;
+    font-family: Roboto, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+.app {
+    background-color: #212121;
+    display: flex;
+    height: 100vh !important;
+    height: 100dvh !important;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
 }

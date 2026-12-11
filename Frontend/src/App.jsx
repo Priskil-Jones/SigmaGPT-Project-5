@@ -21,6 +21,7 @@ function App() {
     const [newChat, setNewChat] = useState(true);
     const [allThreads, setAllThreads] = useState([]);
     const [isAuthenticated, setIsAuthenticated] = useState(false);
+    const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
     const providerValues = {             //passing values
         prompt, setPrompt,
@@ -28,7 +29,8 @@ function App() {
         currThreadId, setCurrThreadId,
         newChat, setNewChat,
         prevChats, setPrevChats,
-        allThreads, setAllThreads
+        allThreads, setAllThreads,
+        isSidebarOpen, setIsSidebarOpen
     };
 
     return (

@@ -49,3 +49,40 @@
 pre {
     white-space: pre-wrap;
 }
+
+
+/* Mobile Responsive Adjustments for Chat Messages */
+@media (max-width: 768px) {
+    .chats {
+        width: 100%;
+        padding: 1rem 0.75rem;
+        margin-bottom: 1rem;
+    }
+
+    .userDiv {
+        margin-top: 1rem;
+        margin-bottom: 0.75rem;
+        font-size: 0.95rem;
+    }
+
+    .userMsg {
+        margin-left: 2.5rem; /* Replaces 14rem so bubbles have plenty of width on mobile */
+        max-width: 82%;
+        padding: 10px 14px;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .gptDiv {
+        font-size: 0.95rem;
+        margin-bottom: 1.25rem;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    pre, .hljs {
+        max-width: 100%;
+        overflow-x: auto;
+        font-size: 0.85rem;
+    }
+}

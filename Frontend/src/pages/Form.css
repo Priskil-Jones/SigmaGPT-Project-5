@@ -149,3 +149,55 @@
     text-decoration: underline;
     text-shadow: 0 0 8px rgba(255, 255, 224, 0.7);
 }
+
+
+/* Mobile Responsive Adjustments for Login & Signup */
+@media (max-width: 480px) {
+    .big-container {
+        width: 100%;
+        min-height: 100dvh;
+        padding: 16px;
+        gap: 18px;
+    }
+
+    .brand-header {
+        font-size: 28px;
+        gap: 12px;
+    }
+
+    .brand-header i {
+        font-size: 34px;
+    }
+
+    .signup-form {
+        padding: 24px 20px;
+        border-radius: 14px;
+    }
+
+    .signup-form h1 {
+        font-size: 22px;
+    }
+
+    .signup-form .auth-subtitle {
+        font-size: 13px;
+        margin-bottom: 18px;
+    }
+
+    .signup-form form {
+        gap: 14px;
+    }
+
+    .signup-form input {
+        font-size: 16px; /* Prevents iOS Safari auto-zoom on input focus */
+        padding: 11px 12px;
+    }
+
+    .signup-form button {
+        font-size: 15px;
+        padding: 11px;
+    }
+
+    .signup-form .span-class {
+        font-size: 13px;
+    }
+}

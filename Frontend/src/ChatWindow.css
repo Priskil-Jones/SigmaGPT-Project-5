@@ -138,3 +138,61 @@ input:focus {
     background-color: rgba(180, 180, 180, 0.1);
     border-radius: 6px;
 }
+
+
+/* Mobile Responsive Adjustments for ChatWindow */
+@media (max-width: 768px) {
+    .chatWindow {
+        height: 100vh;
+        height: 100dvh;
+        width: 100%;
+    }
+
+    .navbar {
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .navbar span {
+        margin: 0;
+        font-size: 16px;
+    }
+
+    .navbar .user-name {
+        font-size: 16px;
+    }
+
+    .userIconDiv {
+        margin: 0;
+    }
+
+    .dropDown {
+        top: 3.5rem;
+        right: 1rem;
+    }
+
+    .chatInput {
+        padding: 0 12px;
+        box-sizing: border-box;
+    }
+
+    .userInputBox {
+        width: 100%;
+    }
+
+    .chatInput input {
+        padding: 14px 48px 14px 16px;
+        font-size: 16px; /* Prevents mobile Safari auto-zoom */
+    }
+
+    #submitButton {
+        right: 10px;
+    }
+
+    .info {
+        font-size: 0.72rem;
+        text-align: center;
+        padding-top: 8px;
+        margin-bottom: 8px;
+    }
+}

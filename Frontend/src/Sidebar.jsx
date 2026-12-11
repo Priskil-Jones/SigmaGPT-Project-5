@@ -5,7 +5,7 @@ import {v1 as uuidv1} from "uuid";
 
 function Sidebar() {
 
-    const {allThreads, setAllThreads, currThreadId, setNewChat, setPrompt, setReply, setCurrThreadId, setPrevChats} = useContext(MyContext);
+    const {allThreads, setAllThreads, currThreadId, setNewChat, setPrompt, setReply, setCurrThreadId, setPrevChats, isSidebarOpen, setIsSidebarOpen} = useContext(MyContext);
 
     const getAllThreads = async()=> {
         try {
@@ -34,10 +34,12 @@ function Sidebar() {
         setReply(null);
         setCurrThreadId(uuidv1());
         setPrevChats([]);
+        setIsSidebarOpen(false);
     }
 
     const changeThread = async(newThreadId)=> {
         setCurrThreadId(newThreadId);
+        setIsSidebarOpen(false);
 
         try {
             const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:8080"}/api/thread/${newThreadId}`, {
@@ -79,39 +81,46 @@ function Sidebar() {
     }
 
     return (
-        <section className="sidebar">
-            {/* New Chat Button */}
-            <button onClick={createNewChat}>
-                <img src="src/assets/blacklogo.png" alt="gpt logo" className="logo"></img>
-                <span><i className="fa-solid fa-pen-to-square"></i></span>
-            </button>
+        <>
+            {isSidebarOpen && (
+                <div className="sidebar-overlay" onClick={() => setIsSidebarOpen(false)}/>
+            )}
 
-            {/* History */}
-            <ul className="history">
-                {
-                    allThreads?.map((thread, idx)=> (
-                        <li key={idx} 
-                            onClick={()=> changeThread(thread.threadId)}
-                            className={thread.threadId === currThreadId ? "highlighted" : " "}
-                        >
-                            {thread.title}
-                            <i className="fa-solid fa-trash"
-                                onClick={(e)=> { 
-                                    e.stopPropagation();  //Stop event bubbling
-                                    deleteThread(thread.threadId);
-                                }}>
-                            </i>
-                        </li>
-                    ))
-                }
-            </ul>
+            <section className={`sidebar ${isSidebarOpen ? "open" : ""}`}>
 
-            {/* Sign */}
-            <div className="sign">
-                <p>By apnccollege &hearts;</p>
-            </div>
+                {/* New Chat Button */}
+                <button onClick={createNewChat}>
+                    <img src="src/assets/blacklogo.png" alt="gpt logo" className="logo"></img>
+                    <span><i className="fa-solid fa-pen-to-square"></i></span>
+                </button>
 
-        </section>
+                {/* History */}
+                <ul className="history">
+                    {
+                        allThreads?.map((thread, idx)=> (
+                            <li key={idx} 
+                                onClick={()=> changeThread(thread.threadId)}
+                                className={thread.threadId === currThreadId ? "highlighted" : " "}
+                            >
+                                {thread.title}
+                                <i className="fa-solid fa-trash"
+                                    onClick={(e)=> { 
+                                        e.stopPropagation();  //Stop event bubbling
+                                        deleteThread(thread.threadId);
+                                    }}>
+                                </i>
+                            </li>
+                        ))
+                    }
+                </ul>
+
+                {/* Sign */}
+                <div className="sign">
+                    <p>By Priskil &hearts;</p>
+                </div>
+
+            </section>
+        </>
     )
 }
 
